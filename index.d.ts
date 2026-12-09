@@ -154,6 +154,9 @@ declare global {
     ): Promise<PlaylistVideosResult>;
     /**
      * Callback method that gets a channel's videos.  Used on `/plugins/:pluginId/channels/:apiId`
+     *
+     * @remarks Return `tabs` to split the channel page into tabs; the app then
+     * passes the chosen one back as `request.tab`.
      */
     onGetChannelVideos?(
       request: ChannelVideosRequest
@@ -514,11 +517,42 @@ declare global {
      */
     apiId?: string;
     pageInfo?: PageInfo;
+    /**
+     * Id of the tab to list, one of the `tabs` a previous result returned.
+     * Undefined for the channel's default tab.
+     */
+    tab?: string;
+  }
+
+  interface ChannelTab {
+    /**
+     * Passed back as `ChannelVideosRequest.tab` to list this tab.
+     */
+    id: string;
+    /**
+     * Name shown on the tab.
+     */
+    name: string;
   }
 
   interface ChannelVideosResult extends SearchVideoResult {
     channel?: Channel;
     isLive?: boolean;
+    /**
+     * The channel's tabs (videos, shorts, live streams, playlists, …). The app
+     * shows them on the channel page when there is more than one.
+     */
+    tabs?: ChannelTab[];
+    /**
+     * Id of the tab these results belong to, so the app can mark it when the
+     * request left `tab` undefined.
+     */
+    tab?: string;
+    /**
+     * Playlists on the tab, for tabs that list playlists rather than videos.
+     * Shown after `items`, and paged with them by `pageInfo`.
+     */
+    playlists?: PlaylistInfo[];
   }
 
   interface ChannelSearchRequest {
