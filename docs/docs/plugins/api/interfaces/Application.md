@@ -318,6 +318,11 @@ Callback method that gets a channel's videos.  Used on `/plugins/:pluginId/chann
 
 `Promise`\<[`ChannelVideosResult`](ChannelVideosResult.md)\>
 
+#### Remarks
+
+Return `tabs` to split the channel page into tabs; the app then
+passes the chosen one back as `request.tab`.
+
 ***
 
 ### onGetCommentReplies()?

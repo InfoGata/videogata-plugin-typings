@@ -5,6 +5,7 @@
 - [Application](interfaces/Application.md)
 - [Channel](interfaces/Channel.md)
 - [ChannelSearchRequest](interfaces/ChannelSearchRequest.md)
+- [ChannelTab](interfaces/ChannelTab.md)
 - [ChannelVideosRequest](interfaces/ChannelVideosRequest.md)
 - [ChannelVideosResult](interfaces/ChannelVideosResult.md)
 - [CommentReplyRequest](interfaces/CommentReplyRequest.md)
